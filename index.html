@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="facebook-domain-verification" content="i84ty1qkb05v8ny9oxkenbngo6gul2" />
+  <title>Deportiva Cruze - Moda y Estilo en Mar Del Plata</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    /* Nuevo diseño neon futurista */
+    .neon-bg {
+      background: linear-gradient(45deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #e43f5a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .neon-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 20%, #ff006e 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, #8338ec 0%, transparent 50%),
+                  radial-gradient(circle at 20% 70%, #3a86ff 0%, transparent 50%);
+      opacity: 0.3;
+      animation: neonPulse 4s ease-in-out infinite;
+    }
+    
+    @keyframes neonPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+    
+    /* Tarjetas con efecto glass */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-20px) rotateY(5deg);
+      box-shadow: 0 35px 65px rgba(0, 0, 0, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Texto neon */
+    .neon-text {
+      background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+      animation: neonShimmer 3s ease-in-out infinite;
+    }
+    
+    @keyframes neonShimmer {
+      0%, 100% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(180deg); }
+    }
+    
+    /* Navegación lateral moderna */
+    .sidebar-nav {
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(20px);
+      border-right: 2px solid rgba(255, 0, 110, 0.3);
+      transition: all 0.5s ease;
+    }
+    
+    .nav-item {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .nav-item:hover::before {
+      left: 100%;
+    }
+    
+    /* Efectos de partículas flotantes */
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, #ff006e, transparent);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .particle:nth-child(1) { width: 4px; height: 4px; top: 20%; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; top: 60%; left: 80%; animation-delay: 2s; }
+    .particle:nth-child(3) { width: 3px; height: 3px; top: 40%; left: 60%; animation-delay: 4s; }
+    .particle:nth-child(4) { width: 5px; height: 5px; top: 80%; left: 30%; animation-delay: 1s; }
+    .particle:nth-child(5) { width: 4px; height: 4px; top: 30%; left: 90%; animation-delay: 3s; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+      50% { transform: translateY(-30px) rotate(180deg); opacity: 1; }
+    }
+    
+    /* Botones cyberpunk */
+    .cyber-btn {
+      background: linear-gradient(45deg, #ff006e, #8338ec);
+      border: 2px solid #06ffa5;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .cyber-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(6, 255, 165, 0.4), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .cyber-btn:hover::before {
+      left: 100%;
+    }
+    
+    .cyber-btn:hover {
+      box-shadow: 0 0 30px rgba(6, 255, 165, 0.6);
+      transform: scale(1.05);
+    }
+    
+    /* Hexágonos futuristas */
+    .cyber-hex {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(45deg, #ff006e, #8338ec);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: hexSpin 8s linear infinite;
+    }
+    
+    @keyframes hexSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Grid masonry */
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-gap: 2rem;
+      grid-auto-rows: masonry;
+    }
+    
+    /* Parallax sections */
+    .parallax-section {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    /* Mobile burger menu */
+    .burger-line {
+      width: 25px;
+      height: 3px;
+      background: #06ffa5;
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+    
+    .burger-active .burger-line:nth-child(1) {
+      transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    .burger-active .burger-line:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .burger-active .burger-line:nth-child(3) {
+      transform: rotate(45deg) translate(-5px, -6px);
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans leading-relaxed overflow-x-hidden relative">
+
+  <!-- Partículas flotantes -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- NAVEGACIÓN LATERAL FIJA -->
+  <nav class="sidebar-nav fixed left-0 top-0 h-full w-20 z-50 flex flex-col items-center py-8 space-y-8">
+    <!-- Logo -->
+    <div class="cyber-hex w-16 h-16">
+      <span class="text-white text-xl">⚡</span>
+    </div>
+    
+    <!-- Menu Items -->
+    <div class="flex flex-col space-y-6">
+      <a href="#inicio" class="nav-item w-12 h-12 flex items-center justify-center rounded-lg text-gray-300 hover:text-white transition">
+        <span class="text-2xl">🌟</span>
+      </a>
+      <a href="#productos" class="nav-item w-12 h-12 flex items-center justify-center rounded-lg text-gray-300 hover:text-white transition">
+        <span class="text-2xl">🎽</span>
+      </a>
+      <a href="#coleccion" class="nav-item w-12 h-12 flex items-center justify-center rounded-lg text-gray-300 hover:text-white transition">
+        <span class="text-2xl">🛍️</span>
+      </a>
+      <a href="#nosotros" class="nav-item w-12 h-12 flex items-center justify-center rounded-lg text-gray-300 hover:text-white transition">
+        <span class="text-2xl">🏆</span>
+      </a>
+      <a href="#contacto" class="nav-item w-12 h-12 flex items-center justify-center rounded-lg text-gray-300 hover:text-white transition">
+        <span class="text-2xl">📲</span>
+      </a>
+    </div>
+    
+    <!-- Social Icons -->
+    <div class="flex flex-col space-y-4 mt-auto">
+      <a href="https://wa.me/541126257084" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:scale-110 transition">
+        <span class="text-white">📱</span>
+      </a>
+      <a href="https://facebook.com/deportivacruze" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:scale-110 transition">
+        <span class="text-white">📘</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL (desplazado por sidebar) -->
+  <main class="ml-20">
+
+    <!-- HERO SECTION - DISEÑO COMPLETAMENTE NUEVO -->
+    <section id="inicio" class="neon-bg min-h-screen flex items-center relative">
+      <div class="container mx-auto px-8 py-20 relative z-10">
+        <!-- Layout en dos columnas invertido -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          
+          <!-- Columna izquierda - Imagen principal con overlay -->
+          <div class="relative order-2 lg:order-1">
+            <div class="relative group">
+              <img 
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                alt="Colección Deportiva Premium" 
+                class="rounded-3xl w-full h-96 object-cover glass-card group-hover:scale-105 transition-transform duration-700"
+              />
+              <!-- Overlay con info -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent rounded-3xl flex items-end p-8">
+                <div>
+                  <h3 class="text-2xl font-bold text-white mb-2">Nueva Colección 2024</h3>
+                  <p class="text-gray-300">Diseños exclusivos</p>
+                </div>
+              </div>
+              
+              <!-- Elementos decorativos flotantes -->
+              <div class="absolute -top-6 -right-6 cyber-hex w-20 h-20">
+                <span class="text-white text-xl">🎯</span>
+              </div>
+              <div class="absolute -bottom-6 -left-6 cyber-hex w-16 h-16">
+                <span class="text-white text-lg">💎</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha - Contenido textual -->
+          <div class="order-1 lg:order-2">
+            <div class="text-center lg:text-left space-y-8">
+              
+              <!-- Badge superior -->
+              <div class="inline-flex items-center space-x-2 glass-card px-6 py-3 rounded-full">
+                <span class="text-2xl">🔥</span>
+                <span class="text-gray-300 font-medium">Tendencia 2024</span>
+              </div>
+              
+              <!-- Título principal -->
+              <h1 class="text-6xl md:text-8xl font-black leading-tight">
+                <span class="neon-text">DEPORTIVA</span><br>
+                <span class="text-white">CRUZE</span>
+              </h1>
+              
+              <!-- Subtítulo -->
+              <p class="text-2xl md:text-3xl text-gray-300 font-light">
+                Donde el <span class="neon-text font-bold">estilo</span> se encuentra con la <span class="neon-text font-bold">performance</span>
+              </p>
+              
+              <!-- Stats cards -->
+              <div class="grid grid-cols-3 gap-4">
+                <div class="glass-card p-6 rounded-xl text-center">
+                  <div class="text-3xl mb-2">🏃‍♀️</div>
+                  <div class="text-2xl font-bold neon-text">500+</div>
+                  <div class="text-sm text-gray-400">Productos</div>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center">
+                  <div class="text-3xl mb-2">⭐</div>
+                  <div class="text-2xl font-bold neon-text">4.9</div>
+                  <div class="text-sm text-gray-400">Rating</div>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center">
+                  <div class="text-3xl mb-2">🚀</div>
+                  <div class="text-2xl font-bold neon-text">1K+</div>
+                  <div class="text-sm text-gray-400">Clientes</div>
+                </div>
+              </div>
+              
+              <!-- CTA Buttons -->
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button class="cyber-btn px-8 py-4 rounded-xl font-bold text-lg">
+                  🛒 Ver Catálogo
+                </button>
+                <button class="glass-card px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition">
+                  ▶️ Ver Video
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PRODUCTOS - GRID MASONRY -->
+    <section id="productos" class="py-20 bg-gray-950 relative">
+      <div class="container mx-auto px-8">
+        
+        <!-- Header de sección -->
+        <div class="text-center mb-16">
+          <div class="cyber-hex w-24 h-24 mx-auto mb-6">
+            <span class="text-3xl">🎽</span>
+          </div>
+          <h2 class="text-5xl md:text-7xl font-black neon-text mb-6">PRODUCTOS</h2>
+          <p class="text-xl text-gray-400 max-w-2xl mx-auto">Descubre nuestra colección exclusiva de ropa deportiva diseñada para elevar tu performance</p>
+        </div>
+
+        <!-- Grid de productos -->
+        <div class="masonry-grid">
+          
+          <!-- Producto 1 - Destacado -->
+          <div class="glass-card rounded-2xl overflow-hidden row-span-2">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2020&q=80" 
+                alt="Ropa Deportiva Elite" 
+                class="w-full h-80 object-cover"
+              />
+              <div class="absolute top-4 right-4 cyber-hex w-16 h-16">
+                <span class="text-white">🏃‍♀️</span>
+              </div>
+            </div>
+            <div class="p-8">
+              <h3 class="text-3xl font-bold neon-text mb-4">LÍNEA ELITE</h3>
+              <p class="text-gray-300 mb-6 text-lg">Ropa de alto rendimiento para atletas profesionales. Tecnología de vanguardia en cada fibra.</p>
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="flex items-center space-x-2">
+                  <span class="text-green-400">✅</span>
+                  <span class="text-sm">Transpirable</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-blue-400">💧</span>
+                  <span class="text-sm">Resistente</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-purple-400">🔥</span>
+                  <span class="text-sm">Anti-UV</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-yellow-400">⚡</span>
+                  <span class="text-sm">Flexible</span>
+                </div>
+              </div>
+              <button class="cyber-btn w-full py-3 rounded-lg font-bold">
+                🛒 Explorar Línea
+              </button>
+            </div>
+          </div>
+
+          <!-- Producto 2 -->
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1506629905607-50b8b29e3bb4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2020&q=80" 
+                alt="Calzado Urbano" 
+                class="w-full h-48 object-cover"
+              />
+              <div class="absolute top-4 right-4 bg-red-500 px-3 py-1 rounded-full">
+                <span class="text-white text-sm font-bold">🔥 NUEVO</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-bold text-white mb-3">URBAN SNEAKERS</h3>
+              <p class="text-gray-400 mb-4">Zapatillas urbanas con estilo único</p>
+              <button class="glass-card w-full py-2 rounded-lg hover:bg-white/10 transition">
+                Ver Modelos 👟
+              </button>
+            </div>
+          </div>
+
+          <!-- Producto 3 -->
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=2005&q=80" 
+                alt="Accesorios Fitness" 
+                class="w-full h-48 object-cover"
+              />
+              <div class="absolute top-4 left-4 cyber-hex w-12 h-12">
+                <span class="text-white text-lg">🎒</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-bold text-white mb-3">ACCESORIOS PRO</h3>
+              <p class="text-gray-400 mb-4">Complementos esenciales para tu rutina</p>
+              <button class="glass-card w-full py-2 rounded-lg hover:bg-white/10 transition">
+                Descubrir 🎯
+              </button>
+            </div>
+          </div>
+
+          <!-- Producto 4 -->
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2020&q=80" 
+                alt="Ropa Casual" 
+                class="w-full h-56 object-cover"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-bold text-white mb-3">CASUAL WEAR</h3>
+              <p class="text-gray-400 mb-4">Comodidad para el día a día</p>
+              <div class="flex justify-between items-center">
+                <span class="text-neon-text font-bold text-xl">💰 Ofertas</span>
+                <button class="cyber-btn px-4 py-2 rounded-lg text-sm">
+                  Ver Todo
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN COLECCIÓN - PARALLAX -->
+    <section id="coleccion" class="parallax-section relative py-32" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+      <div class="absolute inset-0 bg-black/70"></div>
+      <div class="container mx-auto px-8 relative z-10">
+        
+        <div class="text-center mb-16">
+          <h2 class="text-6xl md:text-8xl font-black neon-text mb-8">COLECCIÓN EXCLUSIVA</h2>
+          <p class="text-2xl text-gray-300 max-w-3xl mx-auto">Piezas limitadas diseñadas para quienes no se conforman con lo ordinario</p>
+        </div>
+
+        <!-- Timeline horizontal -->
+        <div class="flex flex-col lg:flex-row items-center justify-center space-y-8 lg:space-y-0 lg:space-x-12">
+          
+          <div class="glass-card p-8 rounded-2xl text-center max-w-sm">
+            <div class="cyber-hex w-20 h-20 mx-auto mb-6">
+              <span class="text-2xl">🌟</span>
+            </div>
+            <h3 class="text-2xl font-bold neon-text mb-4">DISEÑO ÚNICO</h3>
+            <p class="text-gray-300">Cada prenda es una obra de arte funcional</p>
+          </div>
+
+          <div class="hidden lg:block w-16 h-0.5 bg-gradient-to-r from-pink-500 to-cyan-500"></div>
+
+          <div class="glass-card p-8 rounded-2xl text-center max-w-sm">
+            <div class="cyber-hex w-20 h-20 mx-auto mb-6">
+              <span class="text-2xl">🏆</span>
+            </div>
+            <h3 class="text-2xl font-bold neon-text mb-4">CALIDAD PREMIUM</h3>
+            <p class="text-gray-300">Materiales de la más alta calidad</p>
+          </div>
+
+          <div class="hidden lg:block w-16 h-0.5 bg-gradient-to-r from-cyan-500 to-purple-500"></div>
+
+          <div class="glass-card p-8 rounded-2xl text-center max-w-sm">
+            <div class="cyber-hex w-20 h-20 mx-auto mb-6">
+              <span class="text-2xl">🚀</span>
+            </div>
+            <h3 class="text-2xl font-bold neon-text mb-4">INNOVACIÓN</h3>
+            <p class="text-gray-300">Tecnología aplicada al rendimiento</p>
+          </div>
+
+        </div>
+
+        <!-- CTA Section -->
+        <div class="text-center mt-16">
+          <button class="cyber-btn px-12 py-6 rounded-2xl font-bold text-xl">
+            🎯 ACCEDER A LA COLECCIÓN
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS - LAYOUT DIAGONAL -->
+    <section id="nosotros" class="py-20 bg-gradient-to-br from-gray-900 via-purple-900 to-pink-900 relative overflow-hidden">
+      
+      <!-- Elementos decorativos -->
+      <div class="absolute top-20 left-10 cyber-hex w-32 h-32 opacity-30">
+        <span class="text-4xl">💪</span>
+      </div>
+      <div class="absolute bottom-20 right-10 cyber-hex w-24 h-24 opacity-30">
+        <span class="text-3xl">🎯</span>
+      </div>
+
+      <div class="container mx-auto px-8">
+        
+        <!-- Layout en Z -->
+        <div class="grid lg:grid-cols-3 gap-16 items-center">
+          
+          <!-- Columna 1 -->
+          <div class="space-y-8">
+            <div class="text-center lg:text-left">
+              <div class="cyber-hex w-20 h-20 mb-6">
+                <span class="text-2xl">🏆</span>
+              </div>
+              <h2 class="text-5xl md:text-6xl font-black neon-text mb-6">NUESTRA<br>HISTORIA</h2>
+              <p class="text-xl text-gray-300">Desde 2020 revolucionando la moda deportiva en Mar del Plata</p>
+            </div>
+          </div>
+
+          <!-- Columna 2 - Imagen central -->
+          <div class="flex justify-center">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                alt="Equipo Deportiva Cruze" 
+                class="rounded-full w-80 h-80 object-cover glass-card border-4 border-cyan-400"
+              />
+              <!-- Iconos orbitales -->
+              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <div class="cyber-hex w-16 h-16">
+                  <span class="text-xl">⭐</span>
+                </div>
+              </div>
+              <div class="absolute -bottom-4 -right-4">
+                <div class="cyber-hex w-16 h-16">
+                  <span class="text-xl">🚀</span>
+                </div>
+              </div>
+              <div class="absolute top-1/2 -left-4 transform -translate-y-1/2">
+                <div class="cyber-hex w-16 h-16">
+                  <span class="text-xl">💎</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 3 -->
+          <div class="space-y-6">
+            <div class="glass-card p-6 rounded-xl">
+              <div class="flex items-center mb-4">
+                <div class="cyber-hex w-12 h-12 mr-4">
+                  <span class="text-lg">🎨</span>
+                </div>
+                <h3 class="text-xl font-bold neon-text">Innovación</h3>
+              </div>
+              <p class="text-gray-300">Diseños vanguardistas que marcan tendencia</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+              <div class="flex items-center mb-4">
+                <div class="cyber-hex w-12 h-12 mr-4">
+                  <span class="text-lg">🌱</span>
+                </div>
+                <h3 class="text-xl font-bold neon-text">Sustentabilidad</h3>
+              </div>
+              <p class="text-gray-300">Comprometidos con el medio ambiente</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+              <div class="flex items-center mb-4">
+                <div class="cyber-hex w-12 h-12 mr-4">
+                  <span class="text-lg">🤝</span>
+                </div>
+                <h3 class="text-xl font-bold neon-text">Comunidad</h3>
+              </div>
+              <p class="text-gray-300">Una familia de apasionados por el deporte</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO - DISEÑO FUTURISTA -->
+    <section id="contacto" class="py-20 neon-bg relative">
+      <div class="container mx-auto px-8">
+        
+        <!-- Layout en dos columnas -->
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          
+          <!-- Información de contacto -->
+          <div class="space-y-8">
+            <div>
+              <div class="cyber-hex w-24 h-24 mb-6">
+                <span class="text-3xl">📍</span>
+              </div>
+              <h2 class="text-5xl md:text-6xl font-black neon-text mb-6">CONTÁCTANOS</h2>
+              <p class="text-xl text-gray-300">Estamos aquí para ayudarte a encontrar tu estilo perfecto</p>
+            </div>
+
+            <!-- Info cards -->
+            <div class="space-y-4">
+              <div class="glass-card p-6 rounded-xl flex items-center space-x-4">
+                <div class="cyber-hex w-16 h-16">
+                  <span class="text-xl">🏠</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-lg">Ubicación</h3>
+                  <p class="text-gray-300">Acha 751, Mar Del Plata</p>
+                </div>
+              </div>
+
+              <div class="glass-card p-6 rounded-xl flex items-center space-x-4">
+                <div class="cyber-hex w-16 h-16">
+                  <span class="text-xl">📱</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-lg">Teléfono</h3>
+                  <p class="text-gray-300">+54 11 2625 7084</p>
+                </div>
+              </div>
+
+              <div class="glass-card p-6 rounded-xl flex items-center space-x-4">
+                <div class="cyber-hex w-16 h-16">
+                  <span class="text-xl">💌</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-lg">Email</h3>
+                  <p class="text-gray-300">info@deportivacruze.com</p>
+                </div>
+              </div>
+
+              <div class="glass-card p-6 rounded-xl flex items-center space-x-4">
+                <div class="cyber-hex w-16 h-16">
+                  <span class="text-xl">🏛️</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-lg">CUIL</h3>
+                  <p class="text-gray-300">27441447863</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horarios -->
+            <div class="glass-card p-6 rounded-xl">
+              <h3 class="font-bold text-white text-lg mb-4 flex items-center">
+                <span class="mr-3">🕒</span>
+                Horarios de Atención
+              </h3>
+              <div class="space-y-2 text-gray-300">
+                <div class="flex justify-between">
+                  <span>Lun - Vie:</span>
+                  <span class="neon-text font-bold">09:00 - 20:00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Sábados:</span>
+                  <span class="neon-text font-bold">10:00 - 18:00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Domingos:</span>
+                  <span class="text-red-400">Cerrado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de contacto -->
+          <div class="glass-card p-8 rounded-2xl">
+            <h3 class="text-3xl font-bold neon-text mb-6 text-center">Envíanos un Mensaje</h3>
+            
+            <form class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-300 mb-2">Nombre</label>
+                  <input type="text" class="w-full p-3 rounded-lg bg-black/50 border border-gray-600 text-white focus:border-cyan-400 transition">
+                </div>
+                <div>
+                  <label class="block text-gray-300 mb-2">Email</label>
+                  <input type="email" class="w-full p-3 rounded-lg bg-black/50 border border-gray-600 text-white focus:border-cyan-400 transition">
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-gray-300 mb-2">Asunto</label>
+                <input type="text" class="w-full p-3 rounded-lg bg-black/50 border border-gray-600 text-white focus:border-cyan-400 transition">
+              </div>
+              
+              <div>
+                <label class="block text-gray-300 mb-2">Mensaje</label>
+                <textarea rows="4" class="w-full p-3 rounded-lg bg-black/50 border border-gray-600 text-white focus:border-cyan-400 transition"></textarea>
+              </div>
+              
+              <button type="submit" class="cyber-btn w-full py-4 rounded-lg font-bold text-lg">
+                🚀 Enviar Mensaje
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER MINIMALISTA -->
+  <footer class="bg-black py-8 ml-20">
+    <div class="container mx-auto px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center space-x-4 mb-4 md:mb-0">
+          <div class="cyber-hex w-12 h-12">
+            <span class="text-lg">⚡</span>
+          </div>
+          <div>
+            <h3 class="font-bold neon-text text-xl">DEPORTIVA CRUZE</h3>
+            <p class="text-gray-500 text-sm">Moda deportiva premium</p>
+          </div>
+        </div>
+        
+        <div class="text-center md:text-right">
+          <p class="text-gray-400 text-sm">© 2024 Deportiva Cruze</p>
+          <p class="text-gray-500 text-xs">Diseño futurista para un futuro brillante ⚡</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN WHATSAPP GRANDE FLOTANTE -->
+  <div class="fixed bottom-8 right-8 z-50">
+    <a 
+      href="https://wa.me/541126257084?text=¡Hola%20Deportiva%20Cruze!%20👕%20Me%20interesa%20conocer%20su%20catálogo%20de%20ropa%20deportiva" 
+      target="_blank"
+      class="group relative flex items-center bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white px-8 py-6 rounded-full shadow-2xl transition-all duration-500 hover:scale-110 hover:shadow-green-500/50"
+      style="animation: whatsappPulse 3s ease-in-out infinite;"
+    >
+      <!-- Icono grande de WhatsApp -->
+      <svg class="w-10 h-10 mr-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+      </svg>
+      
+      <!-- Texto del botón -->
+      <div class="flex flex-col">
+        <span class="font-bold text-xl">WhatsApp</span>
+        <span class="text-sm opacity-90">¡Chatea con nosotros!</span>
+      </div>
+      
+      <!-- Efecto de notificación pulsante -->
+      <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold animate-bounce">
+        <span class="text-white">💬</span>
+      </div>
+      
+      <!-- Anillo pulsante alrededor del botón -->
+      <div class="absolute inset-0 rounded-full border-4 border-green-400 opacity-75 group-hover:scale-110 transition-transform duration-500" style="animation: ringPulse 2s ease-in-out infinite;"></div>
+    </a>
+  </div>
+
+  <style>
+    @keyframes whatsappPulse {
+      0%, 100% { 
+        transform: scale(1) translateY(0px);
+        box-shadow: 0 10px 40px rgba(34, 197, 94, 0.4);
+      }
+      50% { 
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: 0 20px 60px rgba(34, 197, 94, 0.6);
+      }
+    }
+    
+    @keyframes ringPulse {
+      0% { 
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% { 
+        transform: scale(1.2);
+        opacity: 0.3;
+      }
+      100% { 
+        transform: scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+
+</body>
+</html>
